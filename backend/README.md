@@ -34,7 +34,7 @@ cp .env.example .env
 alembic upgrade head
 
 # Create initial data
-python app/initial_data.py
+python app/scripts/initial_data.py
 ```
 
 ### Running
@@ -71,21 +71,23 @@ bash scripts/format.sh
 
 ```
 backend/
-├── app/
-│   ├── alembic/          # Database migrations
-│   ├── api/              # API routes
-│   │   ├── routes/       # Route handlers
-│   │   ├── deps.py       # Dependencies
-│   │   └── main.py       # API router
-│   ├── core/             # Core configuration
-│   │   ├── config.py     # Settings
-│   │   ├── db.py         # Database setup
-│   │   └── security.py   # Security utilities
-│   ├── email-templates/  # Email templates
-│   ├── models.py         # Database models
-│   ├── crud.py           # CRUD operations
-│   ├── utils.py          # Utility functions
-│   └── main.py           # FastAPI app
+# ── app/
+#   ├── alembic/          # Database migrations
+#   ├── api/              # API routes
+#   │   ├── routes/       # Route handlers
+#   │   ├── deps.py       # Dependencies
+#   │   └── main.py       # API router
+#   ├── core/             # Core configuration
+#   │   ├── config.py     # Settings
+#   │   ├── db.py         # Database setup
+#   │   └── security.py   # Security utilities
+#   ├── models/           # SQLAlchemy models
+#   ├── schemas/          # Pydantic schemas
+#   ├── repositories/     # DB access helpers
+#   ├── services/         # Business logic
+#   ├── scripts/          # Python utility scripts
+#   ├── utils.py          # Utility functions
+#   └── main.py           # FastAPI app
 ├── tests/                # Test suite
 ├── scripts/              # Utility scripts
 ├── Dockerfile            # Docker image

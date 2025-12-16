@@ -1,11 +1,13 @@
 """Initial data seeding script."""
+
 import logging
 
-from app import crud
+from sqlalchemy.orm import Session
+
 from app.core.config import settings
 from app.core.db import SessionLocal
-from app.models import User
-from sqlalchemy.orm import Session
+from app.core.security import get_password_hash
+from app.repositories import user_repo
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -14,14 +16,16 @@ logger = logging.getLogger(__name__)
 def init_db(db: Session) -> None:
     """Initialize database with initial data."""
     # Create first superuser
-    user = crud.get_user_by_email(db, email=settings.FIRST_SUPERUSER)
+    user = user_repo.get_by_email(db, email=settings.FIRST_SUPERUSER)
     if not user:
-        user = crud.create_user(
+        user = user_repo.create(
             db=db,
-            email=settings.FIRST_SUPERUSER,
-            password=settings.FIRST_SUPERUSER_PASSWORD,
-            is_superuser=True,
-            full_name="Admin User",
+            obj_in={
+                "email": settings.FIRST_SUPERUSER,
+                "hashed_password": get_password_hash(settings.FIRST_SUPERUSER_PASSWORD),
+                "is_superuser": True,
+                "full_name": "Admin User",
+            },
         )
         logger.info("First superuser created")
     else:

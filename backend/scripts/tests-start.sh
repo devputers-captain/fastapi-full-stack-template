@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Let the DB start
-python app/tests_pre_start.py
+python app/scripts/tests_pre_start.py
 
 # Run migrations
 alembic upgrade head

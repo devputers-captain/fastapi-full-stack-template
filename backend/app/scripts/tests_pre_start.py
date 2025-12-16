@@ -1,8 +1,10 @@
 """Tests pre-start script."""
+
 import logging
 
-from app.core.db import SessionLocal
 from sqlalchemy import select
+
+from app.core.db import SessionLocal
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

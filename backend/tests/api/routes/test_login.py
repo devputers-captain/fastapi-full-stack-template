@@ -1,7 +1,10 @@
 """Test login routes."""
-from app import crud
+
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
+
+from app.schemas.user import UserCreate
+from app.services import user as user_service
 
 
 def test_login_access_token(client: TestClient, db: Session):
@@ -9,8 +12,8 @@ def test_login_access_token(client: TestClient, db: Session):
     # Create a test user
     email = "test@example.com"
     password = "testpassword"
-    crud.create_user(db, email=email, password=password)
-    
+    user_service.create_user(db, UserCreate(email=email, password=password))
+
     # Login
     response = client.post(
         "/api/v1/login/access-token",
@@ -27,8 +30,8 @@ def test_login_incorrect_password(client: TestClient, db: Session):
     # Create a test user
     email = "test@example.com"
     password = "testpassword"
-    crud.create_user(db, email=email, password=password)
-    
+    user_service.create_user(db, UserCreate(email=email, password=password))
+
     # Try to login with wrong password
     response = client.post(
         "/api/v1/login/access-token",
@@ -42,15 +45,15 @@ def test_test_token(client: TestClient, db: Session):
     # Create a test user
     email = "test@example.com"
     password = "testpassword"
-    user = crud.create_user(db, email=email, password=password)
-    
+    user_service.create_user(db, UserCreate(email=email, password=password))
+
     # Login
     response = client.post(
         "/api/v1/login/access-token",
         data={"username": email, "password": password},
     )
     tokens = response.json()
-    
+
     # Test token
     response = client.post(
         "/api/v1/login/test-token",
