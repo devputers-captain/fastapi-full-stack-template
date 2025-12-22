@@ -18,8 +18,11 @@ def list_items_for_user(
         resolved_items = item_repo.list(db, skip=skip, limit=limit)
     else:
         resolved_items = item_repo.list_by_owner(
-            db, owner_id=current_user.id, skip=skip, limit=limit
-        )  # type: ignore
+            db,
+            owner_id=current_user.id,  # type: ignore
+            skip=skip,
+            limit=limit,
+        )
     public_items = [ItemPublic.model_validate(item) for item in resolved_items]
     return ItemsPublic(data=public_items, count=len(public_items))
 
