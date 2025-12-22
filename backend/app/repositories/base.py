@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
 from typing import Any, Generic, TypeVar
 
 from sqlalchemy.orm import Session
@@ -27,7 +26,7 @@ class BaseRepository(Generic[ModelType]):
         skip: int = 0,
         limit: int = 100,
         filters: dict[str, Any] | None = None,
-    ) -> Iterable[ModelType]:
+    ) -> list[ModelType]:
         """List records with optional filters."""
         query = db.query(self.model)
         if filters:

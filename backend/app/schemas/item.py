@@ -1,6 +1,6 @@
 """Item-related Pydantic schemas."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class ItemPublic(BaseModel):
@@ -11,8 +11,7 @@ class ItemPublic(BaseModel):
     description: str | None = None
     owner_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ItemCreate(BaseModel):

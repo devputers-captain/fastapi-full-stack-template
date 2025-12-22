@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
-
 from sqlalchemy.orm import Session
 
 from app.models.item import Item
@@ -23,7 +21,7 @@ class ItemRepository(BaseRepository[Item]):
         owner_id: int | None,
         skip: int = 0,
         limit: int = 100,
-    ) -> Iterable[Item]:
+    ) -> list[Item]:
         filters = {"owner_id": owner_id} if owner_id is not None else {}
         return self.list(db, skip=skip, limit=limit, filters=filters)
 
