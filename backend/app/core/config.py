@@ -100,8 +100,8 @@ class Settings(BaseSettings):
 
     # User management
     USERS_OPEN_REGISTRATION: bool = False
-    FIRST_SUPERUSER: str
-    FIRST_SUPERUSER_PASSWORD: str
+    FIRST_SUPERUSER: str = "admin@example.com"
+    FIRST_SUPERUSER_PASSWORD: str = "changethis"
 
 
 settings = Settings()  # type: ignore
