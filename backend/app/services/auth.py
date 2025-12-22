@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.security import create_access_token, verify_password
+from app.models.user import User
 from app.repositories import user_repo
 from app.schemas.token import Token, TokenPayload
 
@@ -18,8 +19,8 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_STR}/login/acce
 
 def create_login_token(db: Session, username: str, password: str) -> Token:
     """Authenticate user and issue JWT."""
-    user = user_repo.get_by_email(db, email=username)
-    if not user or not verify_password(password, user.hashed_password):
+    user: User | None = user_repo.get_by_email(db, email=username)
+    if not user or not verify_password(password, user.hashed_password):  # type: ignore
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail="Incorrect email or password"
         )

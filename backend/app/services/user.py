@@ -1,6 +1,6 @@
 """User service layer."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
@@ -12,6 +12,7 @@ from app.repositories import user_repo
 from app.schemas.user import (
     UpdatePassword,
     UserCreate,
+    UserPublic,
     UsersPublic,
     UserUpdate,
     UserUpdateMe,
@@ -20,8 +21,9 @@ from app.schemas.user import (
 
 def list_users(db: Session, skip: int = 0, limit: int = 100) -> UsersPublic:
     """Return paginated users."""
-    users = list(user_repo.list(db, skip=skip, limit=limit))
-    return UsersPublic(data=users, count=len(users))
+    users: list[User] = user_repo.list(db, skip=skip, limit=limit)
+    public_users = [UserPublic.model_validate(user) for user in users]
+    return UsersPublic(data=public_users, count=len(public_users))
 
 
 def _assert_email_available(db: Session, email: str, exclude_user_id: int | None = None) -> None:
@@ -77,14 +79,14 @@ def get_user(db: Session, user_id: int) -> User | None:
 def update_current_user_profile(db: Session, current_user: User, user_in: UserUpdateMe) -> User:
     """Update the current user's profile."""
     if user_in.email:
-        _assert_email_available(db, email=user_in.email, exclude_user_id=current_user.id)
-    user_data = user_in.model_dump(exclude_unset=True)
+        _assert_email_available(db, email=user_in.email, exclude_user_id=current_user.id)  # type: ignore
+    user_data: dict[str, Any] = user_in.model_dump(exclude_unset=True)
     return user_repo.update_fields(db, db_obj=current_user, obj_in=user_data)
 
 
 def update_current_user_password(db: Session, current_user: User, body: UpdatePassword) -> User:
     """Update current user's password after verifying."""
-    if not verify_password(body.current_password, current_user.hashed_password):
+    if not verify_password(body.current_password, current_user.hashed_password):  # type: ignore
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Incorrect password")
     if body.current_password == body.new_password:
         raise HTTPException(

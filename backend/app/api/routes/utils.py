@@ -1,4 +1,5 @@
 """Utility routes."""
+
 from fastapi import APIRouter
 from pydantic import BaseModel
 
@@ -7,6 +8,7 @@ router = APIRouter()
 
 class HealthCheck(BaseModel):
     """Health check response."""
+
     status: str = "ok"
 
 

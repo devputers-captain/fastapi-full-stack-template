@@ -27,6 +27,7 @@ dev = [
     "ruff>=0.7.0",
     "mypy>=1.12.1",
     "pre-commit>=4.0.1",
+    "types-python-jose>=3.3.0",
 ]
 
 [build-system]
@@ -39,6 +40,7 @@ packages = ["app"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+exclude = ["app/alembic"]
 
 [tool.ruff.lint]
 select = [

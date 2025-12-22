@@ -1,6 +1,6 @@
 """User-related Pydantic schemas."""
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 
 class UserPublic(BaseModel):
@@ -12,8 +12,7 @@ class UserPublic(BaseModel):
     is_active: bool = True
     is_superuser: bool = False
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class UserCreate(BaseModel):

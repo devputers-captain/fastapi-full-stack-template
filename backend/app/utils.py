@@ -1,9 +1,13 @@
 """Utility functions."""
+
 import logging
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
+
+from jinja2 import Template
 
 from app.core.config import settings
-from jinja2 import Template
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -22,16 +26,16 @@ def send_email(
     logger.info(f"Content: {html_content[:100]}...")
 
 
-def render_email_template(template_name: str, context: dict) -> str:
+def render_email_template(template_name: str, context: Mapping[str, Any]) -> str:
     """Render an email template."""
     template_path = Path(settings.EMAIL_TEMPLATES_DIR) / template_name
     if not template_path.exists():
         logger.warning(f"Template not found: {template_path}")
         return ""
-    
+
     with open(template_path) as f:
         template_content = f.read()
-    
+
     template = Template(template_content)
     return template.render(**context)
 
